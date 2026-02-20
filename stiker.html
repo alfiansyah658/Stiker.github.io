@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brat Sticker Maker</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+input,select,button{
+    padding:10px;
+    margin:6px;
+    border-radius:8px;
+    border:none;
+    font-size:16px;
+}
+button{
+    background:limegreen;
+    color:white;
+}
+canvas{
+    margin-top:20px;
+    background:transparent;
+}
+</style>
+</head>
+<body>
+
+<h2>🔥 Brat Sticker Maker 🔥</h2>
+
+<input type="text" id="textInput" placeholder="Masukkan teks..." />
+
+<br>
+
+<select id="bgColor">
+    <option value="transparent">Transparan</option>
+    <option value="black">Hitam</option>
+    <option value="white">Putih</option>
+    <option value="lime">Lime</option>
+</select>
+
+<select id="textColor">
+    <option value="white">Putih</option>
+    <option value="black">Hitam</option>
+    <option value="red">Merah</option>
+    <option value="yellow">Kuning</option>
+</select>
+
+<br>
+
+<button onclick="generateSticker()">Buat Stiker</button>
+<br>
+<a id="downloadLink" style="display:none;" download="stiker.png">
+    <button>Download Stiker</button>
+</a>
+
+<br>
+
+<canvas id="canvas" width="512" height="512"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function generateSticker(){
+    const text = document.getElementById("textInput").value;
+    const bgColor = document.getElementById("bgColor").value;
+    const textColor = document.getElementById("textColor").value;
+
+    ctx.clearRect(0,0,512,512);
+
+    if(bgColor !== "transparent"){
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0,0,512,512);
+    }
+
+    ctx.fillStyle = textColor;
+    ctx.font = "bold 60px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    wrapText(ctx, text, 256, 256, 450, 70);
+
+    // aktifkan tombol download
+    const link = document.getElementById("downloadLink");
+    link.href = canvas.toDataURL("image/png");
+    link.style.display = "inline";
+}
+
+function wrapText(context,text,x,y,maxWidth,lineHeight){
+    const words = text.split(" ");
+    let line = "";
+    let lines = [];
+
+    for(let n=0;n<words.length;n++){
+        let testLine = line + words[n] + " ";
+        let metrics = context.measureText(testLine);
+        if(metrics.width > maxWidth && n
